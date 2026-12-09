@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>One Last Episode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0D0D;
+      --card: #1A1A1A;
+      --pink: #FF69B4;
+      --blush: #FFB6C1;
+      --white: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.65);
+      --soft: rgba(255, 182, 193, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .section {
+      min-height: 100dvh;
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem 5.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section.active {
+      display: flex;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass {
+      background: rgba(26, 26, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 182, 193, 0.22);
+      border-radius: 22px;
+      padding: 1.85rem 1.55rem;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .episode-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.55rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), #ff4d9e);
+      color: white;
+      box-shadow: 0 8px 24px rgba(255, 105, 180, 0.35);
+    }
+
+    .btn-primary:hover, .btn-primary:active {
+      transform: scale(1.04);
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blush);
+      border: 1.5px solid rgba(255, 182, 193, 0.5);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 182, 193, 0.08);
+    }
+
+    /* Intro */
+    #intro .tulip-icon {
+      width: 78px;
+      height: 78px;
+      margin-bottom: 1.6rem;
+      filter: drop-shadow(0 0 22px rgba(255, 105, 180, 0.55));
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    #intro p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.28rem, 4.6vw, 1.65rem);
+      text-align: center;
+      line-height: 1.5;
+      max-width: 340px;
+      margin-bottom: 2.1rem;
+      color: var(--blush);
+    }
+
+    /* Apology */
+    .letter {
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .letter strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .lyric-pull {
+      margin: 1.4rem 0;
+      padding: 1rem 1.1rem;
+      background: var(--soft);
+      border-left: 3px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--blush);
+      line-height: 1.5;
+    }
+
+    .promises {
+      margin-top: 1.3rem;
+    }
+
+    .promises h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+      color: var(--blush);
+    }
+
+    .promise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.72rem 0;
+      border-bottom: 1px solid rgba(255,182,193,0.1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .promise-item:last-child { border-bottom: none; }
+
+    .tulip-btn {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(255,105,180,0.15);
+      border: 1.5px solid rgba(255,105,180,0.4);
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .promise-item.revealed .tulip-btn {
+      background: var(--pink);
+      border-color: var(--pink);
+      box-shadow: 0 0 14px rgba(255,105,180,0.55);
+    }
+
+    .promise-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+      opacity: 0.4;
+      transition: opacity 0.35s ease;
+    }
+
+    .promise-item.revealed .promise-text {
+      opacity: 1;
+      color: var(--white);
+    }
+
+    /* Mascots */
+    .mascot-row {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .mascot {
+      text-align: center;
+    }
+
+    .mascot svg {
+      width: 72px;
+      height: 72px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+    }
+
+    .mascot span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--blush);
+      margin-top: 0.35rem;
+      letter-spacing: 0.03em;
+    }
+
+    .banter {
+      background: rgba(255,182,193,0.07);
+      border-radius: 14px;
+      padding: 1.05rem 1.15rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .banter::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 8px solid transparent;
+      border-bottom-color: rgba(255,182,193,0.07);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      transform: rotate(11deg);
+      border: 2px dashed var(--pink);
+      color: var(--pink);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+      opacity: 0.85;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .stamp small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.55rem;
+      letter-spacing: 0;
+      margin-top: 2px;
+      opacity: 0.8;
+    }
+
+    .white-chicks {
+      margin-top: 1.1rem;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--blush);
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    /* Game */
+    #game-area {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 190px;
+      margin-top: 1.4rem;
+    }
+
+    #no-btn {
+      position: absolute;
+      transition: left 0.18s ease, top 0.18s ease, transform 0.15s ease;
+      z-index: 5;
+    }
+
+    #yes-btn {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .plead {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--blush);
+      min-height: 1.4em;
+      margin-top: 1rem;
+      transition: opacity 0.25s;
+    }
+
+    /* Ticket */
+    .ticket {
+      background: linear-gradient(145deg, #1f1a1c 0%, #2a1f24 100%);
+      border: 1.5px solid rgba(255,182,193,0.35);
+      border-radius: 18px;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticket::before, .ticket::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: var(--bg);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+    .ticket::before { left: -12px; }
+    .ticket::after { right: -12px; }
+
+    .ticket-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.4rem;
+    }
+
+    .ticket h2 {
+      font-size: 1.55rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .ticket .dest {
+      font-size: 1.05rem;
+      color: var(--blush);
+      margin-bottom: 1rem;
+    }
+
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,182,193,0.35);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .pill.selected {
+      background: rgba(255,105,180,0.2);
+      border-color: var(--pink);
+      color: white;
+    }
+
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Now Playing bar */
+    .now-playing {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,182,193,0.18);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .np-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #FF69B4, #ff4d9e);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .np-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .np-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-artist {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .np-btn {
+      background: transparent;
+      border: 1px solid rgba(255,182,193,0.4);
+      color: var(--blush);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .np-btn:hover {
+      background: rgba(255,182,193,0.1);
+    }
+
+    .nav-hint {
+      margin-top: 1.4rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="petals"></canvas>
+  <canvas id="confetti" class="confetti-canvas"></canvas>
+
+  <!-- NOW PLAYING -->
+  <div class="now-playing">
+    <div class="np-icon">♪</div>
+    <div class="np-info">
+      <div class="np-title">As You Are</div>
+      <div class="np-artist">Violet Days · OST for this moment</div>
+    </div>
+    <button class="np-btn" onclick="window.open('https://open.spotify.com/track/5WEqEEV3Ez3yRgnSAPBZ1I', '_blank')">Play</button>
+  </div>
+
+  <!-- 1. INTRO -->
+  <section id="intro" class="section active">
+    <div class="episode-tag">Episode 01 · Cold Open</div>
+    <svg class="tulip-icon" viewBox="0 0 64 64" fill="none">
+      <path d="M32 58 V28" stroke="#FF69B4" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 40 Q20 32 18 22" stroke="#FF69B4" stroke-width="2.5" fill="none"/>
+      <ellipse cx="32" cy="18" rx="14" ry="16" fill="#FF69B4" opacity="0.9"/>
+      <ellipse cx="24" cy="20" rx="9" ry="12" fill="#FFB6C1" opacity="0.85"/>
+      <ellipse cx="40" cy="20" rx="9" ry="12" fill="#FFB6C1" opacity="0.85"/>
+    </svg>
+    <p>I know I don’t deserve your time right now.<br>Just give me one episode.</p>
+    <button class="btn btn-outline" onclick="goTo('apology')">Open Letter</button>
+  </section>
+
+  <!-- 2. APOLOGY -->
+  <section id="apology" class="section">
+    <div class="glass">
+      <div class="episode-tag">Episode 02 · The Confession</div>
+      <h2 style="font-size:1.45rem;margin-bottom:1.1rem;color:var(--blush);">I’m sorry.</h2>
+      
+      <div class="letter">
+        <p>In every good drama there’s that scene where the guy finally stops running and just… tells the truth,this is that scene.</p>
+        <p style="margin-top:0.95rem;">I went quiet when you needed me. I put up walls the second things felt heavy. That wasn’t mysterious,it was avoidant, and it made you feel alone. You have every right to be frustrated,saying “sorry” means nothing if the same keeps happening again.</p>
+        
+        <div class="lyric-pull">
+          “I will take you as you are<br>
+          When no one is around you I’ll be right beside you…not u cringing”
+        </div>
+
+        <p>I don’t want the perfect version of you. I want <strong>you</strong> the real one. And I’m asking for the chance to break down those walls, because you are worth showing up for,fully,consistently..even on the days I don’t have the right words yet.</p>
+      </div>
+
+      <div class="promises">
+        <h3>My Promises to You</h3>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.55rem;">Tap each tulip ↓</p>
+
+        <div class="promise-item" onclick="revealPromise(this)">
+          <div class="tulip-btn">🌷</div>
+          <div class="promise-text">No more disappearing when things get heavy,I’ll stay in the conversation, even when it’s uncomfortable.</div>
+        </div>
+        <div class="promise-item" onclick="revealPromise(this)">
+          <div class="tulip-btn">🌷</div>
+          <div class="promise-text">I’ll communicate even when I don’t have the perfect words,silence is no longer my default.</div>
+        </div>
+        <div class="promise-item" onclick="revealPromise(this)">
+          <div class="tulip-btn">🌷</div>
+          <div class="promise-text">I’ll prove it through actions, not just apologies,consistency over grand gestures.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.8rem;text-align:center;">
+        <button class="btn btn-primary" onclick="goTo('charm')">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MASCOTS -->
+  <section id="charm" class="section">
+    <div class="glass" style="position:relative;">
+      <div class="stamp">NO RAGRETS<br><small>...except ever making you feel ignored</small></div>
+      <div class="episode-tag">Episode 03 · Supporting Cast</div>
+
+      <div class="mascot-row">
+        <div class="mascot">
+          <svg viewBox="0 0 80 80" fill="none">
+            <ellipse cx="40" cy="48" rx="22" ry="26" fill="#1a1a1a" stroke="#FFB6C1" stroke-width="2"/>
+            <ellipse cx="40" cy="50" rx="14" ry="18" fill="#fff"/>
+            <circle cx="40" cy="28" r="16" fill="#1a1a1a" stroke="#FFB6C1" stroke-width="2"/>
+            <circle cx="34" cy="26" r="3.5" fill="#FF69B4"/>
+            <circle cx="46" cy="26" r="3.5" fill="#FF69B4"/>
+            <path d="M36 32 Q40 36 44 32" stroke="#FF69B4" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M22 42 Q12 38 14 48" stroke="#FFB6C1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 42 Q68 38 66 48" stroke="#FFB6C1" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="32" cy="72" rx="8" ry="4" fill="#FF69B4"/>
+            <ellipse cx="48" cy="72" rx="8" ry="4" fill="#FF69B4"/>
+          </svg>
+          <span>Penguin</span>
+        </div>
+        <div class="mascot">
+          <svg viewBox="0 0 80 80" fill="none">
+            <ellipse cx="40" cy="52" rx="20" ry="22" fill="#2a2a2a" stroke="#FFB6C1" stroke-width="2"/>
+            <circle cx="40" cy="34" r="16" fill="#2a2a2a" stroke="#FFB6C1" stroke-width="2"/>
+            <ellipse cx="28" cy="14" rx="6" ry="14" fill="#2a2a2a" stroke="#FFB6C1" stroke-width="1.5"/>
+            <ellipse cx="52" cy="14" rx="6" ry="14" fill="#2a2a2a" stroke="#FFB6C1" stroke-width="1.5"/>
+            <ellipse cx="28" cy="16" rx="3" ry="8" fill="#FFB6C1" opacity="0.6"/>
+            <ellipse cx="52" cy="16" rx="3" ry="8" fill="#FFB6C1" opacity="0.6"/>
+            <circle cx="34" cy="32" r="3" fill="#FF69B4"/>
+            <circle cx="46" cy="32" r="3" fill="#FF69B4"/>
+            <ellipse cx="40" cy="38" rx="4" ry="3" fill="#FFB6C1"/>
+            <circle cx="22" cy="48" r="6" fill="#FFB6C1" opacity="0.4"/>
+            <circle cx="58" cy="48" r="6" fill="#FFB6C1" opacity="0.4"/>
+          </svg>
+          <span>Lil Minor</span>
+        </div>
+      </div>
+
+      <div class="banter">
+        <strong style="color:var(--blush);">Lil Minor:</strong> “Elllo Minor here..asking you to give this lame ahh dude a chance caus he does make us laugh and happy sm times.”<br><br>
+        <strong style="color:var(--blush);">Penguin:</strong> “Cmon i know you hate him but give him one more chance mama.”
+      </div>
+
+      <p class="white-chicks">
+        “If you forgive me, I’m ready to make my way downtown walking fast, straight to dinner with you.”
+      </p>
+
+      <div style="margin-top:1.5rem;text-align:center;">
+        <button class="btn btn-primary" onclick="goTo('game')">Final episode…</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GAME -->
+  <section id="game" class="section">
+    <div class="glass" style="text-align:center;">
+      <div class="episode-tag">Episode 04 · The Choice</div>
+      <h2 style="font-size:1.3rem;margin-bottom:0.45rem;">Will you let me make this up to you properly?</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.4rem;">(This is the part where the camera zooms in)</p>
+
+      <div id="game-area">
+        <button id="yes-btn" class="btn btn-primary" style="margin:0 auto;" onclick="accept()">Yes, one last chance 💖</button>
+        <button id="no-btn" class="btn btn-outline" style="padding:0.7rem 1.4rem;">No</button>
+      </div>
+      <p class="plead" id="plead-text"></p>
+    </div>
+  </section>
+
+  <!-- 5. FINALE -->
+  <section id="finale" class="section">
+    <div class="ticket">
+      <div class="episode-tag" style="margin-bottom:0.6rem;">Final Episode · The Date</div>
+      <div class="ticket-label">Golden Ticket</div>
+      <h2>Chinatown</h2>
+      <p class="dest">That spot you’ve been dying to try</p>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.55;">
+        Good food. Just me and you. najua nimekuteka hapo. I know your exahausted i mean i would be too in your shoes,but i really wanna make this work cause i feel intesly about you.
+      </p>
+
+      <p style="font-size:0.8rem;color:var(--blush);margin-top:1.2rem;margin-bottom:0.4rem;">Pick our day</p>
+      <div class="day-pills" id="day-pills">
+        <button class="pill" data-day="This Friday">This Friday</button>
+        <button class="pill" data-day="This Sunday">This Sunday</button>
+        <button class="pill" data-day="Whenever you're ready">Whenever you're ready</button>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;" onclick="lockIn()">Lock It In 💌</button>
+      <p id="confirm-msg" style="margin-top:1rem;font-size:0.85rem;color:var(--blush);display:none;"></p>
+    </div>
+    <p class="nav-hint">Screenshot this ticket or send the message below ↗</p>
+  </section>
+
+  <script>
+    function goTo(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'game') initGame();
+    }
+
+    function revealPromise(el) {
+      el.classList.add('revealed');
+    }
+
+    const pleads = [
+      "Wait, wrong button!",
+      "Lil Minor is crying right now 🥺",
+      "Error 404: 'No' not found",
+      "Penguin says try the other one",
+      "Even the OST is begging you",
+      "This isn't how the episode ends…",
+      "The tulips disagree",
+      "Nice try 💅"
+    ];
+    let dodgeCount = 0;
+    let yesScale = 1;
+
+    function initGame() {
+      const noBtn = document.getElementById('no-btn');
+      const yesBtn = document.getElementById('yes-btn');
+      const area = document.getElementById('game-area');
+      const plead = document.getElementById('plead-text');
+
+      setTimeout(() => {
+        const areaRect = area.getBoundingClientRect();
+        noBtn.style.left = (areaRect.width / 2 - noBtn.offsetWidth / 2) + 'px';
+        noBtn.style.top = (yesBtn.offsetHeight + 22) + 'px';
+      }, 50);
+
+      const dodge = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dodgeCount++;
+        const areaRect = area.getBoundingClientRect();
+        const btnW = noBtn.offsetWidth;
+        const btnH = noBtn.offsetHeight;
+        const pad = 8;
+        const maxX = areaRect.width - btnW - pad;
+        const maxY = areaRect.height - btnH - pad;
+        const x = Math.max(pad, Math.random() * maxX);
+        const y = Math.max(pad, Math.random() * maxY);
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+
+        yesScale = Math.min(1.55, 1 + dodgeCount * 0.07);
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.style.boxShadow = `0 ${8 + dodgeCount}px ${24 + dodgeCount * 4}px rgba(255,105,180,${0.35 + dodgeCount * 0.04})`;
+
+        plead.textContent = pleads[dodgeCount % pleads.length];
+      };
+
+      noBtn.addEventListener('mouseover', dodge);
+      noBtn.addEventListener('touchstart', dodge, { passive: false });
+      noBtn.addEventListener('click', dodge);
+    }
+
+    function accept() {
+      goTo('finale');
+      burstConfetti();
+    }
+
+    let selectedDay = null;
+    document.getElementById('day-pills').addEventListener('click', (e) => {
+      if (e.target.classList.contains('pill')) {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
+        e.target.classList.add('selected');
+        selectedDay = e.target.dataset.day;
+      }
+    });
+
+    function lockIn() {
+      const msg = document.getElementById('confirm-msg');
+      const day = selectedDay || "Whenever you're ready";
+      const text = `I'm in. Chinatown ${day}.im not really expecting anything from you but at least hear me out first. 🌷`;
+      msg.style.display = 'block';
+      msg.textContent = text;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          msg.textContent = text + "  (copied ✓)";
+        }).catch(() => {});
+      }
+    }
+
+    // Floating petals
+    (function petals() {
+      const canvas = document.getElementById('petals');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const petals = [];
+      const COUNT = 30;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < COUNT; i++) {
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 4 + Math.random() * 7,
+          speed: 0.28 + Math.random() * 0.65,
+          drift: (Math.random() - 0.5) * 0.55,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.02,
+          alpha: 0.22 + Math.random() * 0.4
+        });
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = Math.random() > 0.45 ? '#FF69B4' : '#FFB6C1';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 0.6, p.r, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of petals) {
+          p.y += p.speed;
+          p.x += p.drift;
+          p.rot += p.rotSpeed;
+          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+          if (p.x < -20) p.x = w + 20;
+          if (p.x > w + 20) p.x = -20;
+          drawPetal(p);
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    // Confetti
+    function burstConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = [];
+      const colors = ['#FF69B4', '#FFB6C1', '#fff', '#ff4d9e', '#ffc0cb'];
+
+      for (let i = 0; i < 130; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 17,
+          vy: (Math.random() - 0.5) * 17 - 5,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI,
+          rotV: (Math.random() - 0.5) * 0.2,
+          life: 1
+        });
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.18;
+          p.rot += p.rotV;
+          p.life -= 0.012;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frame();
+    }
+  </script>
+</body>
+</html>
